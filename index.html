@@ -247,8 +247,93 @@
   .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; opacity: 0; transition: .2s; z-index: 60; pointer-events: none; }
   .toast.on { opacity: 1; transform: translateX(-50%); }
 
+  /* ---------- Tarjetas (tile por tarjeta) ---------- */
+  .card-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 12px; }
+  .ctile { --c: var(--accent); position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); padding: 14px 14px 14px 18px; display: grid; gap: 12px; align-content: start; }
+  .ctile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); }
+  .ctile-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .ctile-head strong { font-size: 16.5px; display: block; }
+  .ctile-head .sub { font-size: 12.5px; color: var(--muted); }
+  .ctile-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .ctile-total .big { font-size: 27px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+  .ctile-total .big small { font-size: 14px; color: var(--muted); font-weight: 600; margin-right: 3px; }
+  .ctile-total .lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .cells > div { background: var(--field); border-radius: 10px; padding: 7px 9px; font-size: 11.5px; color: var(--muted); min-width: 0; }
+  .cells strong { display: block; font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cells .bad strong { color: var(--bad); } .cells .good strong { color: var(--good); }
+  .int-box { border: 1px solid color-mix(in srgb, var(--bad) 32%, transparent); background: var(--bad-soft); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+  .int-box.ok { border-color: color-mix(in srgb, var(--good) 30%, transparent); background: var(--accent-soft); }
+  .int-box.muted { border-color: var(--line); background: var(--field); }
+  .int-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .int-top .t { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); }
+  .int-top .v { font-size: 19px; font-weight: 800; color: var(--bad); }
+  .int-box.ok .int-top .v { color: var(--good); }
+  .int-top .v small { font-size: 13px; font-weight: 700; color: var(--text-2); margin-left: 6px; }
+  .int-line { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--text-2); }
+  .int-line b { color: var(--text); white-space: nowrap; }
+  .ctile .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ctile .acts .btn.primary { flex: 1 1 auto; }
+
+  /* ---------- Préstamos y cuotas ---------- */
+  .rates { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rates span { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--field); color: var(--text-2); border: 1px solid var(--line-soft); }
+  .rates span.hot { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); background: var(--bad-soft); }
+  .sched { display: grid; gap: 6px; }
+  .sched-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) 112px; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 11px; background: var(--surface-2); border: 1px solid transparent; }
+  .sched-row.now { border-color: color-mix(in srgb, var(--info) 55%, transparent); }
+  .sched-row .m { font-weight: 700; font-size: 13.5px; }
+  .sched-row .m small { display: block; color: var(--muted); font-weight: 600; font-size: 11.5px; }
+  .sched-bar { height: 10px; border-radius: 99px; background: var(--field); overflow: hidden; display: flex; }
+  .sched-bar span { height: 100%; }
+  .sched-items { font-size: 11.5px; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sched-row .amt { text-align: right; font-weight: 800; font-size: 15px; }
+  .sched-row .amt small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .years { display: grid; gap: 10px; }
+  .year { background: var(--surface-2); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+  .year-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .year-head b { font-size: 18px; }
+  .year .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seed { border: 1px dashed color-mix(in srgb, var(--info) 55%, transparent); background: color-mix(in srgb, var(--info) 8%, transparent); border-radius: 13px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; font-size: 13.5px; color: var(--text-2); }
+  .seed b { color: var(--text); }
+
+  /* calculadora */
+  .calc-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr .8fr; gap: 10px; margin-bottom: 14px; }
+  .calc-best { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .best { border-radius: 13px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line); display: grid; gap: 6px; }
+  .best.win { border-color: color-mix(in srgb, var(--good) 50%, transparent); background: linear-gradient(180deg, var(--accent-soft), transparent 90%), var(--surface-2); }
+  .best .eyebrow { display: flex; justify-content: space-between; gap: 8px; }
+  .best .head { font-size: 20px; font-weight: 800; }
+  .best .head small { font-size: 13px; color: var(--muted); font-weight: 600; }
+  #calcTable td input { min-width: 92px; }
+  #calcTable tr.win td { background: color-mix(in srgb, var(--good) 8%, transparent); }
+  #calcTable tr.est td input { border-style: dashed; }
+  #calcTable td.mut { color: var(--muted); }
+  #registry td.num, #calcTable td.num, #payMatrix td.num { white-space: nowrap; }
+  .best .head small { white-space: nowrap; }
+  .filters button { white-space: nowrap; flex: none; }
+
+  /* tablas que se apilan en teléfono */
+  .pill-tot { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
+  .pill-tot > div { background: var(--surface-2); border-radius: 11px; padding: 9px 11px; font-size: 12px; color: var(--muted); }
+  .pill-tot strong { display: block; font-size: 15.5px; color: var(--text); }
+
+  /* historial: ranking de bancos */
+  .rank { display: grid; gap: 8px; }
+  .rank-row { display: grid; grid-template-columns: 28px minmax(0, 1.7fr) minmax(50px, .8fr) 96px; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+  .rank-row .pos { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; background: var(--field); color: var(--text-2); }
+  .rank-row.first .pos { background: var(--accent-soft); color: var(--accent); }
+  .rank-row .nm strong { display: block; }
+  .rank-row .nm span { font-size: 12px; color: var(--muted); }
+  .rank-bar { height: 8px; border-radius: 99px; background: var(--field); overflow: hidden; }
+  .rank-bar span { display: block; height: 100%; border-radius: 99px; }
+  .rank-row .tea { text-align: right; font-weight: 800; font-size: 16px; }
+  .rank-row .tea small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 1080px) {
+    .calc-top { grid-template-columns: 1fr 1fr; }
+    .calc-top > :first-child { grid-column: 1 / -1; }
     .col-8, .col-7, .col-6, .col-5, .col-4 { grid-column: span 12; }
     .crow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .crow .cname { grid-column: 1 / -1; }
@@ -258,7 +343,7 @@
     body { font-size: 14.5px; }
     .app { padding: 14px 16px 104px; }
     .top-actions .tabs { display: none; }
-    .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+    .bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
     .bottom-nav button { border: 0; background: transparent; display: grid; justify-items: center; gap: 2px; padding: 6px 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); border-radius: 10px; position: relative; }
     .bottom-nav button svg { width: 22px; height: 22px; }
     .bottom-nav button.active { color: var(--accent); background: var(--accent-soft); }
@@ -281,6 +366,38 @@
     .modal { place-items: end center; padding: 0; }
     .sheet { border-radius: 20px 20px 0 0; max-height: 92vh; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
     .month-bar .m-title { min-width: 0; flex: 1; font-size: 18px; }
+    .topbar { padding: 13px 14px; margin-bottom: 12px; }
+    .brand h1 { font-size: 17px; }
+    .logo { width: 36px; height: 36px; }
+    .card-tiles { grid-template-columns: 1fr; gap: 10px; }
+    .ctile { padding: 13px 12px 13px 16px; gap: 10px; }
+    .ctile-total .big { font-size: 25px; }
+    .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ctile .acts .btn { flex: 1 1 calc(50% - 6px); }
+    .ctile .acts .btn.primary { flex-basis: 100%; }
+    .panel-head > div:last-child:not(:first-child) { width: 100%; }
+    .filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+    .sched-row { grid-template-columns: 78px minmax(0, 1fr) 92px; gap: 8px; padding: 8px; }
+    .sched-row .amt { font-size: 14px; }
+    .calc-top { grid-template-columns: 1fr 1fr; }
+    .calc-best { grid-template-columns: 1fr; }
+    .rank-row { grid-template-columns: 26px minmax(0, 1fr) 92px; }
+    .rank-row .rank-bar { grid-column: 2 / -1; grid-row: 2; }
+    .year .cells strong, .loan-sum strong { font-size: 13px; white-space: normal; }
+    .calc-top label.f span { display: none; }
+    .stack-sm thead { display: none; }
+    .stack-sm, .stack-sm tbody { display: block; }
+    .stack-sm tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+    .stack-sm td { border: 0; padding: 0; text-align: left !important; min-width: 0; }
+    .stack-sm td.rm { grid-column: 1 / -1; font-size: 15.5px; font-weight: 800; }
+    .stack-sm td.full { grid-column: 1 / -1; }
+    .stack-sm td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; text-transform: none; }
+    .stack-sm td:empty { display: none; }
+    .stack-sm td input { width: 100%; text-align: left; }
+    .stack-sm tr.total { background: var(--surface-2); border-radius: 12px; padding: 12px; border: 0; margin-top: 6px; }
+    #calcTable tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #calcTable td.cin { grid-column: 2 / -1; }
+    #calcTable td.rm { grid-column: 1; align-self: end; }
     #rectTable thead { display: none; }
     #rectTable tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
     #rectTable td { border: 0; padding: 0; text-align: left; }
@@ -341,6 +458,7 @@
       <nav class="tabs" aria-label="Secciones">
         <button type="button" data-view="panel" class="active">Panel</button>
         <button type="button" data-view="mes">Registro mensual</button>
+        <button type="button" data-view="cuotas">Préstamos y cuotas</button>
         <button type="button" data-view="rectificar">Rectificar <span class="badge-dot hidden" data-rect-dot></span></button>
         <button type="button" data-view="registros">Historial</button>
       </nav>
@@ -382,34 +500,98 @@
         <div class="panel-head">
           <div>
             <h2>Tarjetas del mes</h2>
-            <div class="hint" id="cardsHint">Consumo del mes + saldo arrastrado = total a pagar</div>
+            <div class="hint" id="cardsHint">Consumo del mes + saldo arrastrado = total a pagar. Debajo, el interés que genera lo que no pagas completo.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn sm" type="button" data-view="mes">Ver registro mensual</button>
             <button class="btn sm primary" type="button" id="addCard">+ Tarjeta</button>
           </div>
         </div>
-        <div class="card-list" id="cards"></div>
+        <div class="card-tiles" id="cards"></div>
       </div>
 
       <div class="panel col-12">
         <div class="panel-head">
           <div>
             <h2>Préstamos y compras en cuotas</h2>
-            <div class="hint">Adquisitivo = bien propio que conserva valor · Cash = préstamo en efectivo. Cada cuota se descuenta del pago de su tarjeta.</div>
+            <div class="hint">Resumen. El detalle, la calculadora y el registro están en su propia sección.</div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <div class="filters" id="loanFilters">
-              <button type="button" class="active" data-loan-filter="all">Todos</button>
-              <button type="button" data-loan-filter="material">Adquisitivo</button>
-              <button type="button" data-loan-filter="cash">Cash</button>
-              <button type="button" data-loan-filter="done">Terminados</button>
-            </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm" type="button" data-view="cuotas">Ver préstamos y cuotas</button>
+          </div>
+        </div>
+        <div class="loan-sum" id="panelLoanSum"></div>
+        <div class="sched" id="panelSched"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRÉSTAMOS Y CUOTAS ===== -->
+  <section id="view-cuotas" class="hidden">
+    <div id="seedBox"></div>
+    <div class="kpis" id="loanKpis"></div>
+    <div class="grid">
+      <div class="panel col-12">
+        <div class="panel-head">
+          <div>
+            <h2>Préstamos y compras en cuotas</h2>
+            <div class="hint">Adquisitivo = bien propio · Cash = préstamo en efectivo · Pasado a cuotas = consumo de la tarjeta que pasaste a cuotas. Cada cuota se descuenta del pago de su tarjeta.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm" type="button" id="addInstallment">+ Pasado a cuotas</button>
             <button class="btn sm primary" type="button" id="addLoan">+ Préstamo</button>
           </div>
         </div>
+        <div class="filters" id="loanFilters" style="margin-bottom:12px">
+          <button type="button" class="active" data-loan-filter="all">Todos</button>
+          <button type="button" data-loan-filter="material">Adquisitivo</button>
+          <button type="button" data-loan-filter="cash">Cash</button>
+          <button type="button" data-loan-filter="cuotas">Pasado a cuotas</button>
+          <button type="button" data-loan-filter="done">Terminados</button>
+        </div>
         <div class="loan-sum" id="loanSum"></div>
         <div class="loan-grid" id="loans"></div>
+      </div>
+
+      <div class="panel col-7">
+        <div class="panel-head">
+          <div>
+            <h2>Lo que toca pagar cada mes</h2>
+            <div class="hint">Suma de todas tus cuotas por mes. Verde = ya pagado.</div>
+          </div>
+        </div>
+        <div class="sched" id="sched"></div>
+      </div>
+      <div class="panel col-5">
+        <div class="panel-head">
+          <div>
+            <h2>Total por año</h2>
+            <div class="hint">Lo que pagas en cuotas cada año y cuánto de eso es interés.</div>
+          </div>
+        </div>
+        <div class="years" id="years"></div>
+      </div>
+
+      <div class="panel col-12" id="calcPanel">
+        <div class="panel-head">
+          <div>
+            <h2>Calculadora de cuotas</h2>
+            <div class="hint">Igual que tu hoja: escribe el precio al contado y la cuota que te ofrecen en cada plazo. Si pones la TEA, se estiman las cuotas vacías.</div>
+          </div>
+          <button class="btn sm ghost" type="button" id="calcClear">Limpiar</button>
+        </div>
+        <div id="calc"></div>
+      </div>
+
+      <div class="panel col-12">
+        <div class="panel-head">
+          <div>
+            <h2>Registro de compras a cuotas</h2>
+            <div class="hint">Cada consumo pagado o pasado a cuotas, con lo que pagas de más.</div>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="registry" class="stack-sm"></table></div>
+        <div class="pill-tot" id="registryTot"></div>
       </div>
     </div>
   </section>
@@ -465,6 +647,36 @@
   <!-- ===== REGISTROS ===== -->
   <section id="view-registros" class="hidden">
     <div class="kpis" id="histKpis"></div>
+    <div class="grid" style="margin-bottom:14px">
+      <div class="panel col-7">
+        <div class="panel-head">
+          <div>
+            <h2>Pagos por mes y banco</h2>
+            <div class="hint">Lo que realmente pagaste, mes a mes, últimos 12 meses</div>
+          </div>
+        </div>
+        <div class="legend" id="payLegend"></div>
+        <div class="chart-wrap" id="payChart"></div>
+      </div>
+      <div class="panel col-5">
+        <div class="panel-head">
+          <div>
+            <h2>Bancos con mejores intereses</h2>
+            <div class="hint">De menor a mayor TEA. Incluye la TEA de la tarjeta y la de tus cuotas en ese banco.</div>
+          </div>
+        </div>
+        <div class="rank" id="bankRank"></div>
+      </div>
+      <div class="panel col-12">
+        <div class="panel-head">
+          <div>
+            <h2>Resumen por mes</h2>
+            <div class="hint">Cuánto pagaste a cada banco cada mes</div>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="payMatrix"></table></div>
+      </div>
+    </div>
     <div class="panel" style="margin-bottom:14px">
       <div class="panel-head">
         <div>
@@ -477,7 +689,7 @@
         <label class="f">Tarjeta<select id="histCard"></select></label>
         <label class="f">Mes<select id="histMonth"></select></label>
       </div>
-      <div class="table-wrap"><table id="history"></table></div>
+      <div class="table-wrap"><table id="history" class="stack-sm"></table></div>
     </div>
     <div class="panel">
       <div class="panel-head">
@@ -501,6 +713,7 @@
 <nav class="bottom-nav hidden" id="bottomNav" aria-label="Secciones">
   <button type="button" data-view="panel" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Panel</button>
   <button type="button" data-view="mes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mes</button>
+  <button type="button" data-view="cuotas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></svg>Cuotas</button>
   <button type="button" data-view="rectificar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Rectificar<span class="badge-dot hidden" data-rect-dot></span></button>
   <button type="button" data-view="registros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Historial</button>
 </nav>
@@ -524,7 +737,9 @@ const cloudMigrationBackupKey = "panel-pagos-before-cloud-v1";
 const autoBackupKey = "panel-pagos-before-v4";
 const RECTIFY_FROM = "2026-09";
 
-const defaultState = { rate: 3.75, loans: [], cards: [], payments: [], cardFocus: {}, rectifiedCards: [] };
+const defaultState = { rate: 3.75, loans: [], cards: [], payments: [], cardFocus: {}, rectifiedCards: [], flags: {} };
+const LOAN_TYPES = { material: "Adquisitivo", cash: "Cash", cuotas: "Pasado a cuotas" };
+const CALC_TERMS = [3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18, 24];
 const money = new Intl.NumberFormat("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const money0 = new Intl.NumberFormat("es-PE", { maximumFractionDigits: 0 });
 const monthFmt = new Intl.DateTimeFormat("es-PE", { month: "long", year: "numeric" });
@@ -637,7 +852,7 @@ function saveState() {
 
 /* ------------------------- normalización ------------------------- */
 function inferLoanType(loan) {
-  if (loan.type === "cash" || loan.type === "material") return loan.type;
+  if (LOAN_TYPES[loan.type]) return loan.type;
   return /cash|efectivo|préstamo|prestamo|personal|dinero/i.test(loan.name || "") ? "cash" : "material";
 }
 function normalizeLoan(l, i) {
@@ -646,7 +861,7 @@ function normalizeLoan(l, i) {
     id: l.id || makeId("loan", l.name || i), name: l.name || "Préstamo", type: inferLoanType(l),
     cardName: l.cardName || l.card || "", principal: toNumber(l.principal), paidBase: toNumber(l.paidBase ?? l.paid),
     monthly: toNumber(l.monthly), terms: Math.max(0, Math.round(toNumber(l.terms))), startDate,
-    dueDay: clampDay(l.dueDay || dayFromDate(startDate)), note: l.note || ""
+    dueDay: clampDay(l.dueDay || dayFromDate(startDate)), note: l.note || "", store: l.store || ""
   };
 }
 function normalizeCard(c, i) {
@@ -683,8 +898,32 @@ function normalizeState(s) {
     cards: Array.isArray(s.cards) ? s.cards.map(normalizeCard) : [],
     payments: Array.isArray(s.payments) ? s.payments.map(normalizePayment).filter(Boolean) : [],
     cardFocus: {},
-    rectifiedCards: Array.isArray(s.rectifiedCards) ? s.rectifiedCards : []
+    rectifiedCards: Array.isArray(s.rectifiedCards) ? s.rectifiedCards : [],
+    flags: s.flags && typeof s.flags === "object" ? s.flags : {}
   };
+}
+
+/* =====================================================================
+   Tasas: mismas fórmulas que la hoja "Cálculo de préstamos"
+   TEM = RATE(n, -cuota, contado) · TEA = (1+TEM)^12 − 1
+   ===================================================================== */
+function teaToTem(teaPct) { return teaPct > 0 ? Math.pow(1 + teaPct / 100, 1 / 12) - 1 : 0; }
+function temToTea(tem) { return tem === null || tem === undefined ? null : Math.pow(1 + tem, 12) - 1; }
+function rateOf(n, pmt, pv) {
+  n = Math.round(n); if (!(n > 0 && pmt > 0 && pv > 0)) return null;
+  if (n * pmt <= pv + 1e-9) return 0;
+  const f = r => pmt * (1 - Math.pow(1 + r, -n)) / r - pv;
+  let lo = 1e-9, hi = 1;
+  while (f(hi) > 0 && hi < 64) hi *= 2;
+  for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (f(mid) > 0) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+function pmtOf(n, r, pv) { return r > 0 ? pv * r / (1 - Math.pow(1 + r, -n)) : pv / n; }
+function pctTxt(v, d = 1) { return v === null || v === undefined || !Number.isFinite(v) ? "—" : `${(v * 100).toFixed(d)}%`; }
+function quoteStats(price, n, q) {
+  if (!(price > 0 && n > 0 && q > 0)) return null;
+  const total = r2(n * q), extra = r2(total - price), tem = rateOf(n, q, price);
+  return { n, q, plain: price / n, extraMonth: q - price / n, total, extra, recargo: extra / price, tem, tea: temToTea(tem) };
 }
 
 /* =====================================================================
@@ -747,6 +986,34 @@ function cardLedger(card, upTo) {
 }
 function ledgerRow(card, month) { const rows = cardLedger(card, month); return rows[rows.length - 1]; }
 
+/* Intereses de tarjeta: lo que el banco cobra de más por no pagar completo.
+   Exacto si escribiste el interés del estado de cuenta (Rectificar);
+   si no, se estima con la TEA sobre lo que quedó atrasado. */
+function rowInterest(card, r) {
+  const p = r.payment;
+  if (p && p.interest !== null && p.interest !== undefined) return { amount: r2(p.interest), exact: true };
+  const tem = teaToTem(card.tea);
+  return { amount: r2(Math.max(0, r.debtPrev) * tem), exact: false };
+}
+function cardInterest(card, month) {
+  month = month || currentMonthKey();
+  const rows = cardLedger(card, month); const r = rows[rows.length - 1];
+  const now = rowInterest(card, r);
+  const base = r.due;                                   // lo que te cobran este mes
+  const tem = teaToTem(card.tea), tea = card.tea ? card.tea / 100 : null;
+  let acc = 0, accBase = 0, exactCount = 0;
+  rows.forEach(x => { const it = rowInterest(card, x); acc += it.amount; accBase += x.due; if (it.exact) exactCount++; });
+  const leftIfMin = Math.max(0, r.due - Math.max(r.paid, r.minimum));   // si solo pagas el mínimo
+  const leftNow = Math.max(0, r.balance);                               // con lo que ya pagaste
+  return {
+    row: r, now: now.amount, exact: now.exact, pctOfDue: base > .005 ? now.amount / base : 0, base,
+    acc: r2(acc), accPct: accBase > .005 ? acc / accBase : 0, exactCount, months: rows.length,
+    tem, tea, hasRate: tem > 0 || exactCount > 0,
+    leftIfMin, nextIfMin: r2(leftIfMin * tem), leftNow, nextNow: r2(leftNow * tem)
+  };
+}
+function bankOfLoan(l) { const c = cardForLoan(l); return c ? c.name : (l.store || l.cardName || "Pago directo"); }
+
 /* =====================================================================
    Préstamos: cada cuota se cubre con el pago de su tarjeta
    ===================================================================== */
@@ -803,7 +1070,12 @@ function loanInfo(loan) {
   const nextIdx = list.findIndex(x => x.state !== "paid");
   const next = nextIdx >= 0 ? { index: nextIdx, month: list[nextIdx].month, date: monthDate(loan.dueDay, list[nextIdx].month), state: list[nextIdx].state } : null;
   const lastMonth = terms ? loanMonthOfIndex(loan, terms - 1) : firstLoanMonth(loan);
-  return { terms, list, paidCount, lateCount, total, paid, remaining, extra, next, done: terms > 0 && paidCount >= terms, lastDate: monthDate(loan.dueDay, lastMonth), pct: total ? Math.min(100, paid / total * 100) : 0 };
+  const tem = rateOf(terms, loan.monthly, loan.principal);
+  const extraPer = terms ? extra / terms : 0;                       // interés que va en cada cuota
+  const extraPaid = Math.min(extra, paidCount * extraPer);
+  return { terms, list, paidCount, lateCount, total, paid, remaining, extra, extraPer, extraPaid, next, done: terms > 0 && paidCount >= terms,
+    lastDate: monthDate(loan.dueDay, lastMonth), pct: total ? Math.min(100, paid / total * 100) : 0,
+    recargo: loan.principal > 0 ? extra / loan.principal : null, tem, tea: temToTea(tem) };
 }
 
 /* ------------------------- agregados ------------------------- */
@@ -827,11 +1099,12 @@ function pendingRectify() { return rectifyTargets().filter(c => !state.rectified
    RENDER
    ===================================================================== */
 function render() {
-  ledgerCache.clear();
+  ledgerCache.clear(); loanInfoCache.clear();
   $("#today").textContent = dateFmt.format(new Date());
   $$("[data-rect-dot]").forEach(d => d.classList.toggle("hidden", !pendingRectify().length));
   if (view === "panel") renderPanel();
   if (view === "mes") renderMonth();
+  if (view === "cuotas") renderCuotas();
   if (view === "rectificar") renderRectify();
   if (view === "registros") renderHistory();
 }
@@ -849,27 +1122,65 @@ function renderPanel() {
     kpiHtml({ label: `Por pagar · ${monthOnly(m)}`, value: soles(Math.max(0, t.due - t.paid)), foot: `Total del mes S/ ${fmt(t.due)} · mínimo S/ ${fmt(t.minimum)}`, meter: pct }),
     kpiHtml({ label: "Pagado este mes", value: soles(t.paid), foot: `${Math.round(pct)}% del total del mes`, cls: "good" }),
     kpiHtml({ label: "Deuda acumulada", value: soles(debt), foot: debt > 0 ? "Saldo que viene de meses anteriores" : "Sin saldo arrastrado", cls: debt > 0.005 ? "alert" : "" }),
+    (() => { const ints = state.cards.map(c => cardInterest(c, m)); const now = ints.reduce((s, x) => s + x.now, 0); const acc = ints.reduce((s, x) => s + x.acc, 0);
+      return kpiHtml({ label: `Intereses · ${monthOnly(m)}`, value: soles(now), foot: `${t.due > .005 ? pctTxt(now / t.due) + " de lo que debes · " : ""}acumulado S/ ${fmt(acc)}`, cls: now > .005 ? "alert" : "" }); })(),
     kpiHtml({ label: "Pagado acumulado", value: soles(allTimePaid()), foot: "Todos tus pagos registrados" }),
     kpiHtml({ label: "Tipo de cambio", value: `<small>S/</small>${(state.rate || 0).toFixed(3)}`, foot: `<span id="rateStatus">${rateStatus}</span>`, extra: `<input id="rateInput" type="text" inputmode="decimal" value="${(state.rate || 0).toFixed(3)}" aria-label="Tipo de cambio" />` })
   ].join("");
-  renderSpendChart(); renderCumChart(); renderCards(); renderLoans();
+  renderSpendChart(); renderCumChart(); renderCards();
+  $("#panelLoanSum").innerHTML = loanSumHtml();
+  $("#panelSched").innerHTML = schedHtml(4, true);
+}
+
+function interestBoxHtml(card, ci) {
+  const r = ci.row;
+  if (!ci.hasRate && ci.now <= .005) {
+    return `<div class="int-box muted"><div class="int-line" style="align-items:center"><span>Pon la TEA de esta tarjeta (está en tu estado de cuenta) para ver cuánto interés te genera no pagar completo.</span><button class="btn sm" type="button" data-act="edit-card" data-id="${card.id}">Poner TEA</button></div></div>`;
+  }
+  const clean = ci.now <= .005 && ci.leftIfMin <= .005;
+  const lines = [];
+  lines.push(`<div class="int-line"><span>Acumulado en ${ci.months} mes${ci.months > 1 ? "es" : ""}</span><b class="num">S/ ${fmt(ci.acc)} · ${pctTxt(ci.accPct)} de lo cobrado</b></div>`);
+  if (ci.tem > 0) {
+    const coveredMin = r.paid + .005 >= r.minimum;
+    if (ci.leftIfMin > .005 && !coveredMin) lines.push(`<div class="int-line"><span>Si pagas solo el mínimo (S/ ${fmt(r.minimum)}) quedan S/ ${fmt(ci.leftIfMin)} y el próximo mes pagas de más</span><b class="num" style="color:var(--bad)">≈ S/ ${fmt(ci.nextIfMin)}</b></div>`);
+    if (r.paid > .005 && ci.leftNow > .005 && (coveredMin || Math.abs(ci.leftNow - ci.leftIfMin) > .005)) lines.push(`<div class="int-line"><span>Con lo que ya pagaste quedan S/ ${fmt(ci.leftNow)}; el próximo mes pagas de más</span><b class="num" style="color:var(--bad)">≈ S/ ${fmt(ci.nextNow)}</b></div>`);
+    if (ci.leftIfMin > .005) lines.push(`<div class="int-line"><span>Si pagas el total</span><b style="color:var(--good)">S/ 0.00 de interés</b></div>`);
+    lines.push(`<div class="int-line"><span>Tasa de la tarjeta</span><b class="num">TEA ${pctTxt(ci.tea)} · TEM ${pctTxt(ci.tem, 2)}</b></div>`);
+  } else lines.push(`<div class="int-line"><span>Pon la TEA para proyectar el interés del próximo mes</span><button class="btn sm" type="button" data-act="edit-card" data-id="${card.id}">Poner TEA</button></div>`);
+  return `<div class="int-box ${clean ? "ok" : ""}">
+    <div class="int-top"><span class="t">Interés de este mes · ${ci.exact ? "del estado de cuenta" : "estimado"}</span><span class="v num">S/ ${fmt(ci.now)}<small>${ci.base > .005 ? `${pctTxt(ci.pctOfDue)} del total` : ""}</small></span></div>
+    ${lines.join("")}
+  </div>`;
 }
 
 function renderCards() {
   const m = currentMonthKey();
   if (!state.cards.length) { $("#cards").innerHTML = `<div class="empty">Agrega tu primera tarjeta para ver lo que toca pagar cada mes.</div>`; return; }
   $("#cards").innerHTML = state.cards.slice().sort((a, b) => a.dueDay - b.dueDay).map(card => {
-    const r = ledgerRow(card, m);
-    const cuotas = linkedLoans(card).filter(l => loanScheduleIndex(l, m) >= 0).reduce((s, l) => s + l.monthly, 0);
+    const r = ledgerRow(card, m); const ci = cardInterest(card, m);
+    const loans = linkedLoans(card).filter(l => loanScheduleIndex(l, m) >= 0);
+    const cuotas = loans.reduce((s, l) => s + l.monthly, 0);
     const needsRect = pendingRectify().some(c => c.id === card.id);
-    return `<article class="crow">
-      <div class="cname"><span class="dot" style="background:${seriesColor(cardIndex(card))};width:12px;height:36px;border-radius:4px"></span>
+    const toPay = Math.max(0, r.balance);
+    return `<article class="ctile" style="--c:${seriesColor(cardIndex(card))}">
+      <div class="ctile-head">
         <div style="min-width:0"><strong>${esc(card.name)}</strong>
-        <div class="sub">Vence ${dayFmt.format(r.dueDate)} · <span class="chip ${r.status.cls}">${r.status.label}</span>${needsRect ? ` <span class="chip warn">Revisar desde set.</span>` : ""}</div></div></div>
-      <div class="cstat">Consumo ${monthOnly(m)}<strong class="num">${r.bill.unregistered ? "Sin registrar" : `S/ ${fmt(r.bill.total)}`}</strong>${cuotas ? `<span>${r.bill.unregistered ? "Cuotas esperadas" : "Incluye cuotas"} S/ ${fmt(cuotas)}</span>` : (r.bill.usd ? `<span>incl. $ ${fmt(r.bill.usd)}</span>` : "")}</div>
-      <div class="cstat ${r.debtPrev > 0.005 ? "bad" : ""}">Atrasado<strong class="num">S/ ${fmt(r.debtPrev)}</strong><span>${r.included ? "ya incluido en el monto" : "se suma al mes"}</span></div>
-      <div class="cstat good">Pagado<strong class="num">S/ ${fmt(r.paid)}</strong><span>mínimo S/ ${fmt(r.minimum)}</span></div>
-      <div class="cstat ${r.balance > 0.005 ? "bad" : ""}">Saldo<strong class="num">S/ ${fmt(Math.max(0, r.balance))}</strong><span>${r.balance < -0.005 ? `a favor S/ ${fmt(-r.balance)}` : "pasa al próximo mes"}</span></div>
+          <div class="sub">Vence ${dayFmt.format(r.dueDate)}${needsRect ? ` · <span class="chip warn">Revisar desde set.</span>` : ""}</div></div>
+        <span class="chip ${r.status.cls}">${r.status.label}</span>
+      </div>
+      <div class="ctile-total">
+        <div><div class="lbl">Te falta pagar</div><div class="big num"><small>S/</small>${fmt(toPay)}</div>${r.balance < -0.005 ? `<div class="lbl" style="color:var(--good)">A favor S/ ${fmt(-r.balance)}</div>` : ""}</div>
+        <div style="text-align:right"><div class="lbl">Total del mes</div><div class="num" style="font-weight:800;font-size:16px">S/ ${fmt(r.due)}</div><div class="lbl">Mínimo S/ ${fmt(r.minimum)}</div></div>
+      </div>
+      <div class="meter" style="margin-top:-4px"><span style="width:${r.due > .005 ? Math.min(100, r.paid / r.due * 100) : 0}%"></span></div>
+      <div class="cells">
+        <div>Consumo ${monthAbbr(m)}<strong class="num">${r.bill.unregistered ? "Sin registrar" : `S/ ${fmt(r.bill.total)}`}</strong></div>
+        <div class="${r.debtPrev > .005 ? "bad" : ""}">${r.included ? "Atrasado (incl.)" : "Atrasado"}<strong class="num">S/ ${fmt(r.debtPrev)}</strong></div>
+        <div class="good">Pagado<strong class="num">S/ ${fmt(r.paid)}</strong></div>
+        <div class="${r.balance > .005 ? "bad" : ""}">Pasa al próximo mes<strong class="num">S/ ${fmt(toPay)}</strong></div>
+      </div>
+      ${loans.length ? `<div class="incl">${r.bill.unregistered ? "Cuotas que se cobrarán:" : "Incluye cuotas:"} ${loans.map(l => `<span class="chip">${esc(l.name)} · S/ ${fmt(l.monthly)}</span>`).join("")}${r.bill.usd ? `<span class="chip">incl. $ ${fmt(r.bill.usd)}</span>` : ""}</div>` : (r.bill.usd ? `<div class="incl"><span class="chip">incl. $ ${fmt(r.bill.usd)}</span></div>` : "")}
+      ${interestBoxHtml(card, ci)}
       <div class="acts">
         <button class="btn sm primary" type="button" data-act="pay" data-id="${card.id}" data-month="${m}">Registrar pago</button>
         <button class="btn sm" type="button" data-act="edit-card" data-id="${card.id}">Editar</button>
@@ -879,23 +1190,76 @@ function renderCards() {
   }).join("");
 }
 
-function renderLoans() {
-  const infos = state.loans.map(l => ({ l, i: loanInfo(l) }));
+/* ------------------------- préstamos y cuotas ------------------------- */
+const loanInfoCache = new Map();
+function loanInfoC(l) { if (!loanInfoCache.has(l.id)) loanInfoCache.set(l.id, loanInfo(l)); return loanInfoCache.get(l.id); }
+function typeChip(l) { return l.type === "material" ? `<span class="chip info">Adquisitivo</span>` : l.type === "cuotas" ? `<span class="chip warn">Pasado a cuotas</span>` : `<span class="chip">Cash</span>`; }
+function scheduleData() {
+  const map = new Map();
+  state.loans.forEach(l => {
+    const info = loanInfoC(l);
+    info.list.forEach((x, i) => {
+      const e = map.get(x.month) || { month: x.month, total: 0, paid: 0, interest: 0, items: [] };
+      e.total += l.monthly; if (x.state === "paid") e.paid += l.monthly; e.interest += info.extraPer;
+      e.items.push({ l, i, state: x.state, terms: info.terms }); map.set(x.month, e);
+    });
+  });
+  return [...map.values()].sort((a, b) => a.month.localeCompare(b.month));
+}
+function cuotasOfMonth(month) { const e = scheduleData().find(x => x.month === month); return e ? e.total : 0; }
+function loanSumHtml(list) {
+  const infos = (list || state.loans).map(l => ({ l, i: loanInfoC(l) }));
   const active = infos.filter(x => !x.i.done);
   const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
-  const material = infos.filter(x => x.l.type === "material");
-  $("#loanSum").innerHTML = `
+  const principal = sum(infos, x => x.l.principal), extra = sum(infos, x => x.i.extra);
+  return `
     <div><div class="eyebrow">Restante total</div><strong class="num">S/ ${fmt(sum(active, x => x.i.remaining))}</strong></div>
-    <div><div class="eyebrow">Cuotas por mes</div><strong class="num">S/ ${fmt(sum(active, x => x.l.monthly))}</strong></div>
-    <div><div class="eyebrow">Bienes adquiridos</div><strong class="num">S/ ${fmt(sum(material, x => x.l.principal))}</strong></div>
-    <div><div class="eyebrow">Intereses / extra</div><strong class="num" style="color:var(--bad)">S/ ${fmt(sum(infos, x => x.i.extra))}</strong></div>`;
+    <div><div class="eyebrow">Cuotas de ${monthOnly(currentMonthKey())}</div><strong class="num">S/ ${fmt(cuotasOfMonth(currentMonthKey()))}</strong></div>
+    <div><div class="eyebrow">Activos</div><strong class="num">${active.length} de ${infos.length}</strong></div>
+    <div><div class="eyebrow">Intereses / extra</div><strong class="num" style="color:var(--bad)">S/ ${fmt(extra)} <span style="font-size:12.5px;color:var(--text-2)">${principal > 0 ? pctTxt(extra / principal) : ""}</span></strong></div>`;
+}
+function schedHtml(limit, compact) {
+  const cur = currentMonthKey();
+  const data = scheduleData().filter(e => e.month >= cur).slice(0, limit || 36);
+  if (!data.length) return `<div class="empty">No tienes cuotas pendientes.</div>`;
+  const max = Math.max(...data.map(e => e.total), 1);
+  return data.map(e => {
+    const [y] = e.month.split("-");
+    const names = e.items.map(x => `${x.l.name} ${x.i + 1}/${x.terms}`).join(" · ");
+    return `<div class="sched-row ${e.month === cur ? "now" : ""}">
+      <div class="m">${monthAbbr(e.month).replace(/^./, c => c.toUpperCase())} ${y}<small>${e.items.length} cuota${e.items.length > 1 ? "s" : ""}${e.month === cur ? " · este mes" : ""}</small></div>
+      <div style="min-width:0"><div class="sched-bar"><span style="width:${e.paid / max * 100}%;background:var(--good)"></span><span style="width:${(e.total - e.paid) / max * 100}%;background:var(--info)"></span></div>${compact ? "" : `<div class="sched-items" title="${esc(names)}">${esc(names)}</div>`}</div>
+      <div class="amt num">S/ ${fmt(e.total)}<small>${e.paid >= e.total - .005 ? "pagado" : e.paid > .005 ? `pagado S/ ${fmt(e.paid)}` : `interés S/ ${fmt(e.interest)}`}</small></div>
+    </div>`;
+  }).join("");
+}
+function yearsHtml() {
+  const by = new Map();
+  scheduleData().forEach(e => { const y = e.month.slice(0, 4); const t = by.get(y) || { y, total: 0, paid: 0, interest: 0, n: 0 }; t.total += e.total; t.paid += e.paid; t.interest += e.interest; t.n += e.items.length; by.set(y, t); });
+  const list = [...by.values()].sort((a, b) => a.y.localeCompare(b.y));
+  if (!list.length) return `<div class="empty">Aún no tienes préstamos ni cuotas.</div>`;
+  const cy = String(new Date().getFullYear());
+  return list.map(t => `<div class="year">
+    <div class="year-head"><b>${t.y}${t.y === cy ? ` <span class="chip info" style="vertical-align:middle">este año</span>` : ""}</b><span class="num" style="font-weight:800">S/ ${fmt(t.total)}</span></div>
+    <div class="meter" style="margin:0"><span style="width:${t.total ? t.paid / t.total * 100 : 0}%"></span></div>
+    <div class="cells">
+      <div class="good">Pagado<strong class="num">S/ ${fmt(t.paid)}</strong></div>
+      <div>Falta<strong class="num">S/ ${fmt(Math.max(0, t.total - t.paid))}</strong></div>
+      <div class="bad">Interés<strong class="num">S/ ${fmt(t.interest)}</strong></div>
+    </div>
+    <div style="font-size:12px;color:var(--muted)">${t.n} cuota${t.n > 1 ? "s" : ""} · ${t.total ? pctTxt(t.interest / t.total) : "0%"} de lo que pagas ese año es interés</div>
+  </div>`).join("");
+}
+
+function renderLoans() {
+  const infos = state.loans.map(l => ({ l, i: loanInfoC(l) }));
   $$("#loanFilters button").forEach(b => b.classList.toggle("active", b.dataset.loanFilter === loanFilter));
   const shown = infos.filter(x => loanFilter === "all" ? !x.i.done : loanFilter === "done" ? x.i.done : x.l.type === loanFilter && !x.i.done)
     .sort((a, b) => (a.i.next?.date || 0) - (b.i.next?.date || 0));
+  $("#loanSum").innerHTML = loanSumHtml(shown.map(x => x.l));
   if (!shown.length) { $("#loans").innerHTML = `<div class="empty" style="grid-column:1/-1">${state.loans.length ? "No hay préstamos en este filtro." : "Agrega tu primer préstamo o compra en cuotas."}</div>`; return; }
   $("#loans").innerHTML = shown.map(({ l, i }) => {
     const card = cardForLoan(l);
-    const typeChip = l.type === "material" ? `<span class="chip info">Adquisitivo</span>` : `<span class="chip">Cash</span>`;
     const statusChip = i.done ? `<span class="chip good">Terminado</span>` : i.lateCount ? `<span class="chip bad">${i.lateCount} cuota${i.lateCount > 1 ? "s" : ""} atrasada${i.lateCount > 1 ? "s" : ""}</span>` : `<span class="chip good">Al día</span>`;
     const latePct = i.total ? Math.min(100 - i.pct, i.lateCount * l.monthly / i.total * 100) : 0;
     const cur = currentMonthKey();
@@ -903,7 +1267,7 @@ function renderLoans() {
     return `<article class="loan">
       <div class="loan-top">
         <div style="min-width:0"><div class="loan-name">${esc(l.name)}</div>
-          <div class="loan-meta">${typeChip}<span>${card ? `<span class="dot" style="background:${seriesColor(cardIndex(card))}"></span> ${esc(card.name)}` : (l.cardName ? `${esc(l.cardName)} (sin tarjeta)` : "Sin tarjeta")}</span></div></div>
+          <div class="loan-meta">${typeChip(l)}<span>${card ? `<span class="dot" style="background:${seriesColor(cardIndex(card))}"></span> ${esc(card.name)}` : esc(bankOfLoan(l))}</span></div></div>
         ${statusChip}
       </div>
       <div>
@@ -915,13 +1279,20 @@ function renderLoans() {
         <div>Cuota<strong class="num">S/ ${fmt(l.monthly)}</strong></div>
         <div>Pagado<strong class="num" style="color:var(--good)">S/ ${fmt(i.paid)}</strong></div>
         <div>Resta<strong class="num">S/ ${fmt(i.remaining)}</strong></div>
-        <div>Monto<strong class="num">S/ ${fmt(l.principal)}</strong></div>
-        <div>Extra<strong class="num" style="color:var(--bad)">S/ ${fmt(i.extra)}</strong></div>
+        <div>Al contado<strong class="num">S/ ${fmt(l.principal)}</strong></div>
+        <div>Pagas de más<strong class="num" style="color:var(--bad)">S/ ${fmt(i.extra)}</strong></div>
         <div>Última cuota<strong>${dayFmt.format(i.lastDate)}</strong></div>
+      </div>
+      <div class="rates">
+        <span class="${i.extra > .005 ? "hot" : ""}">Recargo ${pctTxt(i.recargo)}</span>
+        <span>TEM ${pctTxt(i.tem, 2)}</span>
+        <span>TEA ${pctTxt(i.tea)}</span>
+        <span>Interés por cuota S/ ${fmt(i.extraPer)}</span>
+        ${i.extra > .005 ? `<span>Interés pagado S/ ${fmt(i.extraPaid)}</span>` : ""}
       </div>
       <div class="loan-foot">
         <div class="due">${i.next ? (i.next.state === "late" ? `<span style="color:var(--bad)">Pendiente desde <b>${dayFmt.format(i.next.date)}</b></span>` : `Próxima: <b>${dayFmt.format(i.next.date)}</b>`) : "Sin cuotas pendientes"}</div>
-        <div style="display:flex;gap:6px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
           ${!card && !i.done ? `<button class="btn sm primary" type="button" data-act="pay-loan" data-id="${l.id}">Pagar cuota</button>` : ""}
           <button class="btn sm" type="button" data-act="edit-loan" data-id="${l.id}">Editar</button>
           <button class="btn sm danger" type="button" data-act="del-loan" data-id="${l.id}">Borrar</button>
@@ -1048,6 +1419,7 @@ function renderMonth() {
         <div class="good">Pagado<strong class="num">S/ ${fmt(r.paid)}</strong></div>
         <div class="${r.balance > .005 ? "bad" : "good"}">Saldo<strong class="num">S/ ${fmt(Math.max(0, r.balance))}</strong></div>
         ${entries.length ? `<div>Pagos registrados<strong>${entries.map(e => `<span class="num" style="font-size:12.5px;font-weight:600;display:block">${dayFmt.format(new Date(e.paidAt))} · S/ ${fmt(penOf(e.amount, e.amountUsd))}</span>`).join("")}</strong></div>` : ""}
+        ${(() => { const ci = cardInterest(card, m); return ci.hasRate || ci.now > .005 ? `<div class="${ci.now > .005 ? "bad" : ""}" style="grid-column:1/-1">Interés del mes ${ci.exact ? "(estado)" : "(estimado)"}<strong class="num">S/ ${fmt(ci.now)} · ${pctTxt(ci.pctOfDue)} del total${ci.tem > 0 && ci.leftIfMin > .005 ? ` <span style="font-weight:600;color:var(--text-2);font-size:12px">· solo mínimo → ≈ S/ ${fmt(ci.nextIfMin)} el próximo mes</span>` : ""}</strong></div>` : ""; })()}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn sm primary" type="button" data-act="pay" data-id="${card.id}" data-month="${m}">Registrar pago</button>
@@ -1150,11 +1522,17 @@ function saveRectify() {
 function renderHistory() {
   const rows = state.payments.flatMap(p => p.entries.map((e, ei) => ({ p, e, ei })));
   const total = rows.reduce((s, x) => s + penOf(x.e.amount, x.e.amountUsd), 0);
+  const yr = String(new Date().getFullYear());
+  const yearPaid = rows.filter(x => x.p.month.startsWith(yr)).reduce((s, x) => s + penOf(x.e.amount, x.e.amountUsd), 0);
+  const last12 = allMonths().slice(-12).map(m => state.payments.filter(p => p.month === m).reduce((s, p) => s + paymentPaidPen(p), 0)).filter(v => v > .005);
+  const intPaid = state.cards.reduce((s, c) => s + cardInterest(c).acc, 0) + state.loans.reduce((s, l) => s + loanInfoC(l).extraPaid, 0);
   $("#histKpis").innerHTML = [
-    kpiHtml({ label: "Total registrado", value: soles(total), cls: "good" }),
-    kpiHtml({ label: "Operaciones", value: rows.length }),
-    kpiHtml({ label: "Meses con actividad", value: new Set(state.payments.map(p => p.month)).size })
+    kpiHtml({ label: "Total registrado", value: soles(total), foot: `${rows.length} operaciones`, cls: "good" }),
+    kpiHtml({ label: `Pagado en ${yr}`, value: soles(yearPaid), foot: `${new Set(state.payments.filter(p => p.month.startsWith(yr)).map(p => p.month)).size} meses con pagos` }),
+    kpiHtml({ label: "Promedio mensual", value: soles(last12.length ? last12.reduce((s, v) => s + v, 0) / last12.length : 0), foot: "Meses con pagos, último año" }),
+    kpiHtml({ label: "Intereses pagados", value: soles(intPaid), foot: "Tarjetas + cuotas", cls: intPaid > .005 ? "alert" : "" })
   ].join("");
+  renderHistDash();
   const cs = $("#histCard"), ms = $("#histMonth"); const cv = cs.value, mv = ms.value;
   const items = [...state.cards.map(c => ({ id: c.id, name: c.name })), ...state.loans.filter(l => !cardForLoan(l)).map(l => ({ id: l.id, name: l.name }))];
   cs.innerHTML = `<option value="">Todas</option>` + items.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join(""); cs.value = cv;
@@ -1166,13 +1544,219 @@ function renderHistory() {
   if (!filtered.length) { $("#history").innerHTML = `<tr><td><div class="empty">No hay pagos con estos filtros.</div></td></tr>`; return; }
   $("#history").innerHTML = `<thead><tr><th>Mes</th><th>Fecha</th><th>Concepto</th><th class="r">Monto</th><th></th></tr></thead><tbody>` + filtered.map(({ p, e, ei }) => {
     const card = cardById(p.itemId);
-    return `<tr><td style="white-space:nowrap">${monthName(p.month)}</td><td class="num" style="white-space:nowrap">${dayFmt.format(new Date(e.paidAt))}</td>
-      <td>${card ? `<span class="dot" style="background:${seriesColor(cardIndex(card))};margin-right:6px"></span>` : ""}${esc(nameOf(p))}${e.note ? ` <span class="chip">${esc(e.note)}</span>` : ""}</td>
-      <td class="r num" style="font-weight:700">S/ ${fmt(penOf(e.amount, e.amountUsd))}${e.amountUsd ? `<div style="font-size:12px;color:var(--muted)">$ ${fmt(e.amountUsd)}</div>` : ""}</td>
+    return `<tr><td class="rm" style="white-space:nowrap">${monthName(p.month)}</td><td data-l="Fecha" class="num" style="white-space:nowrap">${dayFmt.format(new Date(e.paidAt))}</td>
+      <td data-l="Concepto">${card ? `<span class="dot" style="background:${seriesColor(cardIndex(card))};margin-right:6px"></span>` : ""}${esc(nameOf(p))}${e.note ? ` <span class="chip">${esc(e.note)}</span>` : ""}</td>
+      <td data-l="Monto" class="r num" style="font-weight:700">S/ ${fmt(penOf(e.amount, e.amountUsd))}${e.amountUsd ? `<div style="font-size:12px;color:var(--muted)">$ ${fmt(e.amountUsd)}</div>` : ""}</td>
       <td class="r"><button class="btn sm danger" type="button" data-act="del-entry" data-id="${p.id}" data-entry="${ei}">Quitar</button></td></tr>`;
   }).join("") + "</tbody>";
 }
 function nameOf(p) { const c = cardById(p.itemId) || state.loans.find(l => l.id === p.itemId); return c ? c.name : p.name; }
+
+/* ------------------------- historial: dashboard ------------------------- */
+function bankOfPayment(p) { const c = cardById(p.itemId); if (c) return c.name; const l = state.loans.find(x => x.id === p.itemId); return l ? bankOfLoan(l) : (p.name || "Otro"); }
+function bankColor(name, idx) { const c = state.cards.find(x => x.name === name); return c ? seriesColor(cardIndex(c)) : seriesColor(state.cards.length + idx); }
+function bankStats() {
+  const map = new Map();
+  const get = name => { const k = String(name).trim().toLowerCase(); if (!map.has(k)) map.set(k, { name, card: null, loans: [], paid: 0, interest: 0 }); return map.get(k); };
+  state.cards.forEach(c => { const b = get(c.name); b.card = c; b.interest += cardInterest(c).acc; });
+  state.loans.forEach(l => { const b = get(bankOfLoan(l)); const i = loanInfoC(l); b.loans.push({ l, i }); b.interest += i.extraPaid; });
+  state.payments.forEach(p => { get(bankOfPayment(p)).paid += paymentPaidPen(p); });
+  return [...map.values()].map(b => {
+    const rated = b.loans.filter(x => x.i.tea !== null && x.l.principal > 0);
+    const w = rated.reduce((s, x) => s + x.l.principal, 0);
+    b.loanTea = w ? rated.reduce((s, x) => s + x.i.tea * x.l.principal, 0) / w : null;
+    b.cardTea = b.card && b.card.tea ? b.card.tea / 100 : null;
+    b.ref = b.loanTea !== null ? b.loanTea : b.cardTea;
+    return b;
+  }).sort((a, b) => (a.ref === null) - (b.ref === null) || (a.ref ?? 0) - (b.ref ?? 0) || b.paid - a.paid);
+}
+function renderHistDash() {
+  const months = allMonths().slice(-12);
+  const banks = [...new Set(state.payments.map(bankOfPayment))];
+  const byMonthBank = (m, b) => state.payments.filter(p => p.month === m && bankOfPayment(p) === b).reduce((s, p) => s + paymentPaidPen(p), 0);
+  const series = banks.map((b, i) => ({ name: b, color: bankColor(b, i), values: months.map(m => byMonthBank(m, b)) }));
+  $("#payLegend").innerHTML = series.map(s => `<span><span class="dot" style="background:${s.color}"></span>${esc(s.name)}</span>`).join("");
+  drawStackedBars($("#payChart"), months, series, "Pagos por mes y banco");
+  // matriz mes × banco
+  const active = [...new Set(state.payments.filter(p => paymentPaidPen(p) > .005).map(p => p.month))].sort().reverse().slice(0, 24);
+  if (!active.length) $("#payMatrix").innerHTML = `<tr><td><div class="empty">Aún no registras pagos.</div></td></tr>`;
+  else {
+    $("#payMatrix").className = banks.length > 3 ? "stack-sm" : "";
+    $("#payMatrix").innerHTML = `<thead><tr><th>Mes</th>${banks.map((b, i) => `<th class="r"><span class="dot" style="background:${bankColor(b, i)};margin-right:5px"></span>${esc(b)}</th>`).join("")}<th class="r">Total</th></tr></thead><tbody>` +
+      active.map(m => { const vals = banks.map(b => byMonthBank(m, b)); const tot = vals.reduce((s, v) => s + v, 0);
+        return `<tr><td class="rm" style="white-space:nowrap;font-weight:600">${monthName(m)}</td>${vals.map((v, i) => `<td class="r num" data-l="${esc(banks[i])}" style="${v > .005 ? "" : "color:var(--muted)"}">${v > .005 ? `S/ ${fmt(v)}` : "—"}</td>`).join("")}<td class="r num" data-l="Total" style="font-weight:800">S/ ${fmt(tot)}</td></tr>`; }).join("") +
+      `<tr class="total"><td class="rm">Total</td>${banks.map((b, i) => `<td class="r num" data-l="${esc(b)}">S/ ${fmt(active.reduce((s, m) => s + byMonthBank(m, b), 0))}</td>`).join("")}<td class="r num" data-l="Total">S/ ${fmt(active.reduce((s, m) => s + banks.reduce((t, b) => t + byMonthBank(m, b), 0), 0))}</td></tr></tbody>`;
+  }
+  // ranking de bancos por tasa
+  const stats = bankStats();
+  if (!stats.length) { $("#bankRank").innerHTML = `<div class="empty">Agrega tarjetas o préstamos.</div>`; return; }
+  const maxRef = Math.max(...stats.map(b => b.ref || 0), .01);
+  const ratedCount = stats.filter(b => b.ref !== null).length;
+  let pos = 0;
+  $("#bankRank").innerHTML = stats.map(b => {
+    const rated = b.ref !== null; if (rated) pos++;
+    const color = !rated ? "var(--line)" : pos === 1 ? "var(--good)" : pos === ratedCount && ratedCount > 1 ? "var(--bad)" : "var(--info)";
+    const sub = [b.cardTea !== null ? `Tarjeta TEA ${pctTxt(b.cardTea)}` : null, b.loanTea !== null ? `Cuotas TEA ${pctTxt(b.loanTea)}` : null, `Interés pagado S/ ${fmt(b.interest)}`].filter(Boolean).join(" · ");
+    return `<div class="rank-row ${rated && pos === 1 ? "first" : ""}">
+      <div class="pos">${rated ? pos : "–"}</div>
+      <div class="nm" style="min-width:0"><strong>${esc(b.name)}${rated && pos === 1 && ratedCount > 1 ? ` <span class="chip good">Mejor tasa</span>` : ""}${rated && pos === ratedCount && ratedCount > 1 ? ` <span class="chip bad">Más cara</span>` : ""}</strong><span>${sub}</span></div>
+      <div class="rank-bar"><span style="width:${rated ? Math.max(4, b.ref / maxRef * 100) : 0}%;background:${color}"></span></div>
+      <div class="tea num">${rated ? pctTxt(b.ref) : (b.card ? `<button class="btn sm" type="button" data-act="edit-card" data-id="${b.card.id}">Poner TEA</button>` : "—")}<small>${rated ? (b.loanTea !== null ? "TEA cuotas" : "TEA tarjeta") : "sin tasa"}</small></div>
+    </div>`;
+  }).join("");
+}
+function drawStackedBars(wrap, months, series, aria) {
+  const totals = months.map((_, mi) => series.reduce((s, x) => s + x.values[mi], 0));
+  if (!series.length || !totals.some(v => v > 0)) { wrap.innerHTML = `<div class="empty">Sin pagos todavía.</div>`; return; }
+  const W = Math.max(300, Math.round(wrap.clientWidth || 640)), H = 250, L = 46, R = 8, T = 16, B = 28; const pw = W - L - R, ph = H - T - B;
+  const max = niceMax(Math.max(...totals, 1)); const step = pw / months.length; const bw = Math.min(38, step * .62);
+  let g = "", bars = "", hits = "", labels = ""; const items = [];
+  for (let i = 0; i <= 4; i++) { const v = max / 4 * i, y = T + ph - v / max * ph; g += `<line class="grid-line" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 8}" y="${y + 4}" text-anchor="end">${money0.format(v)}</text>`; }
+  const every = W < 420 && months.length > 8 ? 2 : 1;
+  months.forEach((m, mi) => {
+    const x = L + step * mi + (step - bw) / 2; let y = T + ph;
+    const segs = series.map((s, ci) => ({ v: s.values[mi], c: s.color })).filter(s => s.v > .005);
+    segs.forEach((s, si) => { const h = s.v / max * ph, gap = si > 0 ? 2 : 0, yy = y - h; bars += `<rect x="${x}" y="${yy}" width="${bw}" height="${Math.max(0, h - gap)}" rx="${si === segs.length - 1 ? 3 : 0}" fill="${s.c}"/>`; y = yy; });
+    if (mi % every === 0 || mi === months.length - 1) labels += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" ${m === currentMonthKey() ? 'style="fill:var(--text);font-weight:700"' : ""}>${monthAbbr(m)}</text>`;
+    if (totals[mi] > 0 && totals[mi] === Math.max(...totals)) labels += `<text x="${x + bw / 2}" y="${T + ph - totals[mi] / max * ph - 6}" text-anchor="middle" style="fill:var(--text-2);font-weight:600">${money0.format(totals[mi])}</text>`;
+    hits += `<rect data-hl="${mi}" x="${L + step * mi}" y="${T}" width="${step}" height="${ph}" fill="var(--text)" opacity="0" style="fill-opacity:.05;pointer-events:none"/><rect data-hit="${mi}" x="${L + step * mi}" y="${T}" width="${step}" height="${ph + B}" fill="transparent" style="cursor:pointer"/>`;
+    items.push({ html: tipHtml(monthName(m), series.map(s => ({ label: s.name, value: s.values[mi], color: s.color })).filter(r => r.value > .005), totals[mi]) });
+  });
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}"><g class="axis">${g}${labels}</g>${bars}${hits}</svg>`;
+  attachTip(wrap, items);
+}
+
+/* =====================================================================
+   PRÉSTAMOS Y CUOTAS (vista propia)
+   ===================================================================== */
+const SHEET_SEED = { name: "Compras que pasé a cuotas (SIP)", type: "cuotas", store: "SIP", principal: 887.22, monthly: 199.02, terms: 5, startDate: "2026-11-06" };
+function seedPending() {
+  if (state.flags.sheetSeed) return false;
+  return !state.loans.some(l => Math.abs(l.principal - SHEET_SEED.principal) < .01 && l.terms === SHEET_SEED.terms);
+}
+function renderCuotas() {
+  $("#seedBox").innerHTML = seedPending() ? `<div class="seed"><div>Tu hoja de cálculo tiene una compra pasada a cuotas que aún no está aquí: <b>SIP · S/ 887.22 en 5 cuotas de S/ 199.02</b> (6 nov 2026, última cuota 6 abr 2027).</div><div style="display:flex;gap:8px"><button class="btn sm primary" type="button" data-act="seed-add">Agregarla</button><button class="btn sm ghost" type="button" data-act="seed-hide">Ocultar</button></div></div>` : "";
+  const infos = state.loans.map(l => ({ l, i: loanInfoC(l) }));
+  const cur = currentMonthKey(), nxt = addMonthKey(cur, 1);
+  const extra = infos.reduce((s, x) => s + x.i.extra, 0), extraPaid = infos.reduce((s, x) => s + x.i.extraPaid, 0);
+  const principal = infos.reduce((s, x) => s + x.l.principal, 0);
+  const remaining = infos.filter(x => !x.i.done).reduce((s, x) => s + x.i.remaining, 0);
+  $("#loanKpis").innerHTML = [
+    kpiHtml({ label: `Cuotas · ${monthOnly(cur)}`, value: soles(cuotasOfMonth(cur)), foot: `${monthOnly(nxt)}: S/ ${fmt(cuotasOfMonth(nxt))}` }),
+    kpiHtml({ label: "Deuda en cuotas", value: soles(remaining), foot: `${infos.filter(x => !x.i.done).length} activos` }),
+    kpiHtml({ label: "Intereses en total", value: soles(extra), foot: principal > 0 ? `${pctTxt(extra / principal)} de recargo promedio` : "Sin préstamos", cls: extra > .005 ? "alert" : "" }),
+    kpiHtml({ label: "Interés que falta pagar", value: soles(Math.max(0, extra - extraPaid)), foot: `Ya pagaste S/ ${fmt(extraPaid)} de interés` })
+  ].join("");
+  renderLoans();
+  $("#sched").innerHTML = schedHtml(36, false);
+  $("#years").innerHTML = yearsHtml();
+  renderCalc();
+  renderRegistry();
+}
+
+/* ------------------------- registro (como la hoja) ------------------------- */
+function renderRegistry() {
+  const list = state.loans.map(l => ({ l, i: loanInfoC(l) })).sort((a, b) => String(b.l.startDate).localeCompare(String(a.l.startDate)));
+  if (!list.length) { $("#registry").innerHTML = `<tr><td><div class="empty">Todavía no registras compras en cuotas.</div></td></tr>`; $("#registryTot").innerHTML = ""; return; }
+  const sd = t => dayFmt.format(new Date(`${t}T00:00:00`));
+  $("#registry").innerHTML = `<thead><tr><th>Fecha</th><th>Producto</th><th>Tienda / tarjeta</th><th>Tipo</th><th class="r">Al contado</th><th class="r">N° cuotas</th><th class="r">Cuota</th><th class="r">Total</th><th class="r">Intereses</th><th class="r">% recargo</th><th class="r">TEM</th><th class="r">TEA</th><th class="r">Pagadas</th><th class="r">Restantes</th><th class="r">Saldo</th><th>Última cuota</th><th>Estado</th></tr></thead><tbody>` +
+    list.map(({ l, i }) => `<tr>
+      <td data-l="Fecha" class="num" style="white-space:nowrap">${sd(l.startDate)}</td>
+      <td class="rm" style="font-weight:600">${esc(l.name)}</td>
+      <td data-l="Tienda / tarjeta">${esc(bankOfLoan(l))}</td>
+      <td data-l="Tipo">${typeChip(l)}</td>
+      <td data-l="Al contado" class="r num">S/ ${fmt(l.principal)}</td>
+      <td data-l="N° cuotas" class="r num">${i.terms}</td>
+      <td data-l="Cuota mensual" class="r num">S/ ${fmt(l.monthly)}</td>
+      <td data-l="Total a pagar" class="r num">S/ ${fmt(i.total)}</td>
+      <td data-l="Intereses (extra)" class="r num" style="color:var(--bad)">S/ ${fmt(i.extra)}</td>
+      <td data-l="% recargo" class="r num">${pctTxt(i.recargo, 2)}</td>
+      <td data-l="TEM" class="r num">${pctTxt(i.tem, 2)}</td>
+      <td data-l="TEA" class="r num">${pctTxt(i.tea, 1)}</td>
+      <td data-l="Pagadas" class="r num">${i.paidCount}</td>
+      <td data-l="Restantes" class="r num">${Math.max(0, i.terms - i.paidCount)}</td>
+      <td data-l="Saldo pendiente" class="r num" style="font-weight:700">S/ ${fmt(Math.max(0, i.terms - i.paidCount) * l.monthly)}</td>
+      <td data-l="Última cuota" style="white-space:nowrap">${dayFmt.format(i.lastDate)}</td>
+      <td data-l="Estado">${i.done ? `<span class="chip good">Pagado</span>` : `<span class="chip info">En curso</span>`}</td>
+    </tr>`).join("") + "</tbody>";
+  const sum = f => list.reduce((s, x) => s + f(x), 0);
+  const contado = sum(x => x.l.principal), extra = sum(x => x.i.extra), contadoInt = list.filter(x => x.i.total > 0).reduce((s, x) => s + x.l.principal, 0);
+  $("#registryTot").innerHTML = `
+    <div>Total al contado<strong class="num">S/ ${fmt(contado)}</strong></div>
+    <div>Total a pagar en cuotas<strong class="num">S/ ${fmt(sum(x => x.i.total))}</strong></div>
+    <div>Intereses (extra)<strong class="num" style="color:var(--bad)">S/ ${fmt(extra)}</strong></div>
+    <div>% de recargo promedio<strong class="num">${contadoInt ? pctTxt(extra / contadoInt, 2) : "—"}</strong></div>
+    <div>Saldo pendiente<strong class="num">S/ ${fmt(sum(x => Math.max(0, x.i.terms - x.i.paidCount) * x.l.monthly))}</strong></div>
+    <div>En curso / pagadas<strong class="num">${list.filter(x => !x.i.done).length} / ${list.filter(x => x.i.done).length}</strong></div>`;
+}
+
+/* ------------------------- calculadora (como la hoja) ------------------------- */
+const calcKey = "panel-pagos-calc-v1";
+let calc = (() => { try { return JSON.parse(localStorage.getItem(calcKey)) || null; } catch { return null; } })() || { name: "", price: "", store: "", date: todayIso(), tea: "", type: "cuotas", q: {} };
+function saveCalc() { try { localStorage.setItem(calcKey, JSON.stringify(calc)); } catch {} }
+function calcRows() {
+  const price = toNumber(calc.price); const tem = teaToTem(toNumber(calc.tea));
+  return CALC_TERMS.map(n => {
+    const typed = toNumber(calc.q[n]);
+    const est = price > 0 && tem > 0 ? r2(pmtOf(n, tem, price)) : 0;
+    const q = typed || est;
+    return { n, typed, est, estimated: !typed && est > 0, st: quoteStats(price, n, q) };
+  });
+}
+function renderCalc() {
+  const box = $("#calc");
+  if (box.dataset.built === "1") { updateCalc(); return; }
+  box.dataset.built = "1";
+  box.innerHTML = `
+    <div class="calc-top">
+      <label class="f">Producto / préstamo<input data-c="name" value="${esc(calc.name)}" placeholder="Ej. Compras de diciembre" /></label>
+      <label class="f">Precio al contado (S/)<input data-c="price" inputmode="decimal" value="${esc(calc.price)}" placeholder="0.00" /></label>
+      <label class="f">Tienda / tarjeta<input data-c="store" list="calcCards" value="${esc(calc.store)}" placeholder="Ej. SIP" /><datalist id="calcCards"></datalist></label>
+      <label class="f">Fecha de compra<input data-c="date" type="date" value="${esc(calc.date || todayIso())}" /></label>
+      <label class="f">TEA % (opcional)<input data-c="tea" inputmode="decimal" value="${esc(calc.tea)}" placeholder="Ej. 65" /></label>
+    </div>
+    <div class="calc-best" id="calcBest"></div>
+    <div class="table-wrap"><table id="calcTable" class="stack-sm"><thead><tr><th>Cuotas</th><th class="r">Cuota mensual que te cobran</th><th class="r">Sin intereses</th><th class="r">Extra por mes</th><th class="r">Total a pagar</th><th class="r">Extra total</th><th class="r">% recargo</th><th class="r">TEM</th><th class="r">TEA</th><th></th></tr></thead><tbody>
+      ${CALC_TERMS.map(n => `<tr data-n="${n}"><td class="rm">${n} cuotas</td><td class="r cin" data-l="Cuota mensual que te cobran"><input data-q="${n}" inputmode="decimal" value="${esc(calc.q[n] || "")}" /></td>${["plain", "extraMonth", "total", "extra", "recargo", "tem", "tea"].map(k => `<td class="r num" data-o="${k}" data-l="${{ plain: "Sin intereses", extraMonth: "Extra por mes", total: "Total a pagar", extra: "Extra total", recargo: "% recargo", tem: "TEM", tea: "TEA" }[k]}"></td>`).join("")}<td class="r full" data-o="btn"></td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="hint" id="calcImpact" style="margin-top:10px"></div>`;
+  updateCalc();
+}
+function updateCalc() {
+  const dl = $("#calcCards"); if (dl) dl.innerHTML = state.cards.map(c => `<option value="${esc(c.name)}">`).join("");
+  const rows = calcRows(); const valid = rows.filter(r => r.st && r.st.tem !== null);
+  const best = valid.length ? valid.reduce((a, b) => (b.st.tem < a.st.tem ? b : a)) : null;
+  const cheapest = valid.length ? valid.reduce((a, b) => (b.st.extra < a.st.extra ? b : a)) : null;
+  const val = (st, k) => k === "recargo" ? pctTxt(st.recargo, 2) : k === "tem" ? pctTxt(st.tem, 2) : k === "tea" ? pctTxt(st.tea, 1) : `S/ ${fmt(st[k])}`;
+  rows.forEach(r => {
+    const tr = $(`#calcTable tr[data-n="${r.n}"]`); if (!tr) return;
+    tr.classList.toggle("win", best === r); tr.classList.toggle("est", r.estimated);
+    const inp = tr.querySelector("input"); inp.placeholder = r.est ? fmt(r.est) : "0.00";
+    tr.querySelectorAll("[data-o]").forEach(td => {
+      const k = td.dataset.o;
+      if (k === "btn") { td.innerHTML = r.st ? `<button class="btn sm ${best === r ? "primary" : ""}" type="button" data-act="calc-reg" data-n="${r.n}">Registrar</button>` : ""; return; }
+      td.innerHTML = r.st ? val(r.st, k) : "";
+      td.style.color = r.st && (k === "extra" || k === "extraMonth") && r.st.extra > .005 ? "var(--bad)" : "";
+    });
+  });
+  const boxHtml = (r, label, win) => r ? `<div class="best ${win ? "win" : ""}"><div class="eyebrow"><span>${label}</span>${r.estimated ? `<span class="chip">estimado con TEA</span>` : ""}</div>
+      <div class="head num">${r.n} cuotas de S/ ${fmt(r.st.q)} <small>· total S/ ${fmt(r.st.total)}</small></div>
+      <div class="rates"><span class="hot">Extra total S/ ${fmt(r.st.extra)}</span><span>Extra por mes S/ ${fmt(r.st.extraMonth)}</span><span>Recargo ${pctTxt(r.st.recargo, 2)}</span><span>TEM ${pctTxt(r.st.tem, 2)}</span><span>TEA ${pctTxt(r.st.tea, 1)}</span></div>
+      <div><button class="btn sm ${win ? "primary" : ""}" type="button" data-act="calc-reg" data-n="${r.n}">Registrar esta compra</button></div></div>` : "";
+  $("#calcBest").innerHTML = valid.length
+    ? boxHtml(best, "Mejor opción · menor tasa", true) + boxHtml(cheapest, "Menos soles de extra", false)
+    : `<div class="empty" style="grid-column:1/-1">Escribe el precio al contado y la cuota que te ofrecen en uno o más plazos (o la TEA para estimarlas).</div>`;
+  if (best) {
+    const d = normalizeLoan({ startDate: calc.date || todayIso(), terms: best.n, monthly: best.st.q });
+    const fm = firstLoanMonth(d); const now = cuotasOfMonth(fm);
+    $("#calcImpact").innerHTML = `Con la mejor opción, tus cuotas de <b>${monthName(fm).toLowerCase()}</b> pasarían de <b class="num">S/ ${fmt(now)}</b> a <b class="num">S/ ${fmt(now + best.st.q)}</b>, hasta ${dayFmt.format(monthDate(d.dueDay, addMonthKey(fm, best.n - 1)))}.`;
+  } else $("#calcImpact").innerHTML = "";
+}
+function registerFromCalc(n) {
+  const r = calcRows().find(x => x.n === n); if (!r || !r.st) return;
+  const card = state.cards.find(c => c.name.trim().toLowerCase() === String(calc.store || "").trim().toLowerCase());
+  openLoanModal(null, { type: calc.type || "cuotas", name: calc.name || "Compra en cuotas", cardName: card ? card.name : "", store: card ? "" : calc.store, principal: toNumber(calc.price), monthly: r2(r.st.q), terms: n, startDate: calc.date || todayIso() });
+}
 
 /* =====================================================================
    MODALES
@@ -1241,6 +1825,7 @@ function openCardModal(id) {
       <label class="f wide">Nombre<input id="cName" value="${esc(c?.name || "")}" placeholder="Ej. BCP Oro, Interbank, SIP" required /></label>
       <label class="f">Día de pago<input id="cDue" type="number" min="1" max="31" value="${c?.dueDay || ""}" placeholder="Ej. 15" /></label>
       <label class="f">Pago mínimo habitual<input id="cMin" type="text" inputmode="decimal" value="${c?.minimum || ""}" placeholder="S/ 0.00" /></label>
+      <label class="f wide">TEA de la tarjeta (%) <span style="font-weight:500;color:var(--muted)">· en tu estado de cuenta; sirve para calcular el interés por no pagar completo</span><input id="cTea" type="text" inputmode="decimal" value="${c?.tea || ""}" placeholder="Ej. 89.99" /></label>
       <label class="f">Consumo de ${monthOnly(currentMonthKey())} (S/)<input id="cPen" type="text" inputmode="decimal" value="${c && !cardMonthBill(c, currentMonthKey()).unregistered ? r2(cardMonthBill(c, currentMonthKey()).pen) : ""}" placeholder="Vacío = sin registrar" /></label>
       <label class="f">Consumo de ${monthOnly(currentMonthKey())} ($)<input id="cUsd" type="text" inputmode="decimal" value="${c && !cardMonthBill(c, currentMonthKey()).unregistered ? r2(cardMonthBill(c, currentMonthKey()).usd) : ""}" /></label>
       <div class="wide"><div class="f" style="margin-bottom:6px">Saldo no pagado</div>
@@ -1253,7 +1838,7 @@ function openCardModal(id) {
       ev.preventDefault();
       const name = $("#cName").value.trim(); if (!name) return;
       const carry = sheet.querySelector("#cCarry .active")?.dataset.v || "auto";
-      const next = normalizeCard({ id: c?.id, name, dueDay: toNumber($("#cDue").value) || new Date().getDate(), minimum: toNumber($("#cMin").value), monthly: toNumber($("#cPen").value), monthlyUsd: toNumber($("#cUsd").value), carry, color: c ? c.color : state.cards.length }, state.cards.length);
+      const next = normalizeCard({ id: c?.id, name, dueDay: toNumber($("#cDue").value) || new Date().getDate(), minimum: toNumber($("#cMin").value), tea: toNumber($("#cTea").value), monthly: toNumber($("#cPen").value), monthlyUsd: toNumber($("#cUsd").value), carry, color: c ? c.color : state.cards.length }, state.cards.length);
       if (c) {
         if (c.name !== name) state.loans.forEach(l => { if (l.cardName.trim().toLowerCase() === c.name.trim().toLowerCase()) l.cardName = name; });
         Object.assign(c, next);
@@ -1267,32 +1852,41 @@ function openCardModal(id) {
   });
 }
 
-function openLoanModal(id) {
+function openLoanModal(id, preset) {
   const l = id ? state.loans.find(x => x.id === id) : null;
-  const type = l?.type || "material";
-  openModal(`<h3>${l ? "Editar préstamo" : "Nuevo préstamo o compra en cuotas"}</h3><div class="hint">La primera cuota vence el mes siguiente a la fecha de compra/desembolso, el mismo día.</div>
+  const src = l || preset || {};
+  const type = src.type || "material";
+  const srcCard = l ? cardForLoan(l) : (preset && preset.cardName ? state.cards.find(c => c.name.trim().toLowerCase() === String(preset.cardName).trim().toLowerCase()) : null);
+  const title = l ? "Editar préstamo o cuotas" : type === "cuotas" ? "Pasar a cuotas" : "Nuevo préstamo o compra en cuotas";
+  openModal(`<h3>${title}</h3><div class="hint">La primera cuota vence el mes siguiente a la fecha de compra/desembolso, el mismo día.</div>
     <form id="loanForm" class="form-grid">
-      <div class="wide"><div class="seg" id="lType"><button type="button" data-v="material" class="${type === "material" ? "active" : ""}">Adquisitivo (bien propio)</button><button type="button" data-v="cash" class="${type === "cash" ? "active" : ""}">Cash (préstamo efectivo)</button></div></div>
-      <label class="f wide">Nombre<input id="lName" value="${esc(l?.name || "")}" placeholder="Ej. Lavadora, Cash adquirido" required /></label>
-      <label class="f wide">Tarjeta / banco<select id="lCard"><option value="">Sin tarjeta (pago directo)</option>${state.cards.map(c => `<option ${l && cardForLoan(l)?.id === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
-      <label class="f">Monto del préstamo<input id="lPrincipal" type="text" inputmode="decimal" value="${l?.principal || ""}" placeholder="S/ 0.00" /></label>
-      <label class="f">Cuota mensual<input id="lMonthly" type="text" inputmode="decimal" value="${l?.monthly || ""}" placeholder="S/ 0.00" /></label>
-      <label class="f">Número de cuotas<input id="lTerms" type="number" min="1" step="1" value="${l?.terms || ""}" placeholder="Ej. 12" /></label>
-      <label class="f">Fecha de compra / desembolso<input id="lStart" type="date" value="${l?.startDate || todayIso()}" /></label>
-      <label class="f wide">Ya pagado antes de usar la app<input id="lPaid" type="text" inputmode="decimal" value="${l?.paidBase || ""}" placeholder="S/ 0.00 (opcional)" /></label>
+      <div class="wide"><div class="seg" id="lType">${Object.entries(LOAN_TYPES).map(([k, v]) => `<button type="button" data-v="${k}" class="${type === k ? "active" : ""}">${v}</button>`).join("")}</div></div>
+      <label class="f wide">Producto / concepto<input id="lName" value="${esc(src.name || "")}" placeholder="Ej. Compras de noviembre, Lavadora, Cash" required /></label>
+      <label class="f">Tarjeta<select id="lCard"><option value="">Sin tarjeta (pago directo)</option>${state.cards.map(c => `<option ${srcCard && srcCard.id === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+      <label class="f">Banco / tienda <span style="font-weight:500;color:var(--muted)">· si no es tarjeta</span><input id="lStore" value="${esc(src.store || "")}" placeholder="Ej. Caja Arequipa" /></label>
+      <label class="f">Precio al contado / monto<input id="lPrincipal" type="text" inputmode="decimal" value="${src.principal || ""}" placeholder="S/ 0.00" /></label>
+      <label class="f">Cuota mensual que te cobran<input id="lMonthly" type="text" inputmode="decimal" value="${src.monthly ? r2(src.monthly) : ""}" placeholder="S/ 0.00" /></label>
+      <label class="f">Número de cuotas<input id="lTerms" type="number" min="1" step="1" value="${src.terms || ""}" placeholder="Ej. 12" /></label>
+      <label class="f">Fecha de compra / desembolso<input id="lStart" type="date" value="${src.startDate || todayIso()}" /></label>
+      <label class="f wide">Ya pagado antes de usar la app<input id="lPaid" type="text" inputmode="decimal" value="${src.paidBase || ""}" placeholder="S/ 0.00 (opcional)" /></label>
       <div class="wide analysis" id="lAnalysis"></div>
       <div class="wide sheet-actions"><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn primary" type="submit">${l ? "Guardar cambios" : "Agregar"}</button></div>
     </form>`, sheet => {
     sheet.querySelectorAll("#lType button").forEach(b => b.addEventListener("click", () => sheet.querySelectorAll("#lType button").forEach(x => x.classList.toggle("active", x === b))));
-    const draft = () => normalizeLoan({ id: l?.id || "draft", name: $("#lName").value.trim() || "Préstamo", type: sheet.querySelector("#lType .active")?.dataset.v, cardName: $("#lCard").value, principal: $("#lPrincipal").value, monthly: $("#lMonthly").value, terms: $("#lTerms").value, startDate: $("#lStart").value, paidBase: $("#lPaid").value, dueDay: dayFromDate($("#lStart").value) });
-    const upd = () => { const d = draft(); const total = d.terms * d.monthly; const first = monthDate(d.dueDay, firstLoanMonth(d)); const last = monthDate(d.dueDay, addMonthKey(firstLoanMonth(d), Math.max(0, d.terms - 1)));
-      $("#lAnalysis").innerHTML = `<div>Total a pagar<strong class="num">S/ ${fmt(total)}</strong></div><div>Pagarías de más<strong class="num" style="color:var(--bad)">S/ ${fmt(Math.max(0, total - d.principal))}</strong></div><div>Tasa aprox.<strong class="num">${d.principal ? ((total / d.principal - 1) * 100).toFixed(1) : "0"}%</strong></div><div>Primera cuota<strong>${dayFmt.format(first)}</strong></div><div>Última cuota<strong>${dayFmt.format(last)}</strong></div><div>Cuotas<strong>${d.terms || 0}</strong></div>`; };
+    const draft = () => normalizeLoan({ id: l?.id || "draft", name: $("#lName").value.trim() || "Préstamo", type: sheet.querySelector("#lType .active")?.dataset.v, cardName: $("#lCard").value, store: $("#lStore").value.trim(), principal: $("#lPrincipal").value, monthly: $("#lMonthly").value, terms: $("#lTerms").value, startDate: $("#lStart").value, paidBase: $("#lPaid").value, dueDay: dayFromDate($("#lStart").value) });
+    const upd = () => {
+      const d = draft(); const st = quoteStats(d.principal, d.terms, d.monthly);
+      const first = monthDate(d.dueDay, firstLoanMonth(d)); const last = monthDate(d.dueDay, addMonthKey(firstLoanMonth(d), Math.max(0, d.terms - 1)));
+      const fm = firstLoanMonth(d); const before = cuotasOfMonth(fm) - (l && loanScheduleIndex(l, fm) >= 0 ? l.monthly : 0);
+      $("#lAnalysis").innerHTML = `<div>Total a pagar<strong class="num">S/ ${fmt(st ? st.total : d.terms * d.monthly)}</strong></div><div>Pagas de más<strong class="num" style="color:var(--bad)">S/ ${fmt(st ? Math.max(0, st.extra) : 0)}</strong></div><div>% de recargo<strong class="num">${st ? pctTxt(st.recargo) : "—"}</strong></div><div>TEM<strong class="num">${st ? pctTxt(st.tem, 2) : "—"}</strong></div><div>TEA<strong class="num">${st ? pctTxt(st.tea) : "—"}</strong></div><div>Cuotas<strong>${d.terms || 0}</strong></div><div>Primera cuota<strong>${dayFmt.format(first)}</strong></div><div>Última cuota<strong>${dayFmt.format(last)}</strong></div><div>Cuotas de ${monthAbbr(fm)}<strong class="num">S/ ${fmt(before)} → ${fmt(before + d.monthly)}</strong></div>`;
+    };
     sheet.querySelectorAll("input,select").forEach(i => i.addEventListener("input", upd)); upd();
     $("#loanForm").addEventListener("submit", ev => {
       ev.preventDefault(); const d = draft(); if (!$("#lName").value.trim()) return;
+      if (!d.monthly || !d.terms) { toast("Escribe la cuota mensual y el número de cuotas"); return; }
       if (l) Object.assign(l, d, { id: l.id }); else state.loans.push({ ...d, id: makeId("loan", d.name) });
       state.payments.forEach(p => { if (l && p.itemId === l.id) p.name = d.name; });
-      saveState(); closeModal(); render(); toast(l ? "Préstamo actualizado" : "Préstamo agregado");
+      saveState(); closeModal(); render(); toast(l ? "Actualizado" : d.type === "cuotas" ? "Compra pasada a cuotas registrada" : "Préstamo agregado");
     });
   });
 }
@@ -1302,7 +1896,7 @@ function openLoanModal(id) {
    ===================================================================== */
 function setView(v) {
   view = v;
-  ["panel", "mes", "rectificar", "registros"].forEach(x => $(`#view-${x}`).classList.toggle("hidden", x !== v));
+  ["panel", "mes", "cuotas", "rectificar", "registros"].forEach(x => $(`#view-${x}`).classList.toggle("hidden", x !== v));
   $$("[data-view]").forEach(b => { if (b.closest(".tabs,.bottom-nav")) b.classList.toggle("active", b.dataset.view === v); });
   try { localStorage.setItem("panel-pagos-view", v); } catch {}
   render(); window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1331,6 +1925,13 @@ document.addEventListener("click", ev => {
   if (act === "pay-loan") { const l = state.loans.find(x => x.id === id); const n = loanInfo(l).next; openPayModal(id, n ? n.month : currentMonthKey(), "total"); }
   if (act === "edit-card") openCardModal(id);
   if (act === "edit-loan") openLoanModal(id);
+  if (act === "calc-reg") registerFromCalc(+a.dataset.n);
+  if (act === "seed-hide") { state.flags.sheetSeed = "hidden"; saveState(); render(); }
+  if (act === "seed-add") {
+    const card = state.cards.find(c => /\bsip\b/i.test(c.name));
+    state.loans.push(normalizeLoan({ ...SHEET_SEED, id: makeId("loan", "sip-cuotas"), cardName: card ? card.name : "", store: card ? "" : SHEET_SEED.store, dueDay: 6 }));
+    state.flags.sheetSeed = "added"; saveState(); render(); toast("Compra de la hoja agregada");
+  }
   if (act === "del-card" && confirm("¿Borrar esta tarjeta y todo su historial de pagos?")) { state.cards = state.cards.filter(c => c.id !== id); state.payments = state.payments.filter(p => p.itemId !== id); saveState(); render(); toast("Tarjeta borrada"); }
   if (act === "del-loan" && confirm("¿Borrar este préstamo?")) { state.loans = state.loans.filter(l => l.id !== id); state.payments = state.payments.filter(p => p.itemId !== id); saveState(); render(); toast("Préstamo borrado"); }
   if (act === "del-entry" && confirm("¿Quitar esta operación de pago?")) {
@@ -1357,12 +1958,21 @@ document.addEventListener("change", ev => {
   if (t.id === "rateInput") { state.rate = toNumber(t.value) || state.rate; rateStatus = "Editado a mano"; saveState(); render(); }
 });
 $("#histSearch").addEventListener("input", renderHistory);
-let resizeTimer; window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (view === "panel" && currentUser) { renderSpendChart(); renderCumChart(); } }, 150); });
+let resizeTimer; window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (view === "panel" && currentUser) { renderSpendChart(); renderCumChart(); } if (view === "registros" && currentUser) renderHistDash(); }, 150); });
 $("#prevMonth").addEventListener("click", () => { viewMonth = addMonthKey(viewMonth, -1); renderMonth(); });
 $("#nextMonth").addEventListener("click", () => { viewMonth = addMonthKey(viewMonth, 1); renderMonth(); });
 $("#thisMonth").addEventListener("click", () => { viewMonth = currentMonthKey(); renderMonth(); });
 $("#addCard").addEventListener("click", () => openCardModal());
 $("#addLoan").addEventListener("click", () => openLoanModal());
+$("#addInstallment").addEventListener("click", () => openLoanModal(null, { type: "cuotas", cardName: state.cards[0]?.name || "" }));
+$("#calcClear").addEventListener("click", () => { calc = { name: "", price: "", store: "", date: todayIso(), tea: "", type: "cuotas", q: {} }; saveCalc(); $("#calc").dataset.built = ""; renderCalc(); });
+$("#calc").addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.dataset.c) calc[t.dataset.c] = t.value;
+  else if (t.dataset.q) calc.q[t.dataset.q] = t.value;
+  else return;
+  saveCalc(); updateCalc();
+});
 $("#rectSave").addEventListener("click", saveRectify);
 $("#rectReset").addEventListener("click", () => { rectDraft = null; renderRectify(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeModal(); });
